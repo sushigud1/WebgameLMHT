@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tin tức - LMHT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="trangchu.html">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LMHT FanSite</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain2"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMain2">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Tin tức</a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#capnhat">Cập nhật trò chơi</a></li>
+            <li><a class="dropdown-item" href="#esports">Esports</a></li>
+            <li><a class="dropdown-item" href="#su-kien">Sự kiện</a></li>
+            <li><a class="dropdown-item" href="#congdong">Cộng đồng</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="cuahang.html">Cửa hàng</a></li>
+        <li class="nav-item"><a class="nav-link" href="hoatdong.html">Hoạt động</a></li>
+        <li class="nav-item"><a class="nav-link" href="dangky.html">Đăng ký</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:110px">
+  <h3 class="section-title">Tin tức mới nhất</h3>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card card-dark news-card">
+        <img src="https://images6.alphacoders.com/133/thumb-1920-1330466.jpg" alt="">
+        <div class="card-body">
+          <h5>Bản cập nhật 14.1</h5>
+          <p class="text-muted">Thay đổi trang bị & meta — nhiều buff/nerf quan trọng.</p>
+          <button class="btn btn-sm btn-outline-light" onclick="openArticle('patch')">Đọc tiếp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-dark news-card">
+        <img src="https://images.alphacoders.com/131/1313215.jpg" alt="">
+        <div class="card-body">
+          <h5>MSI 2025: Lịch thi đấu</h5>
+          <p class="text-muted">Cập nhật lịch thi đấu, đội tham dự.</p>
+          <button class="btn btn-sm btn-outline-light" onclick="openArticle('msi')">Đọc tiếp</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-dark news-card">
+        <img src="https://images7.alphacoders.com/132/1321747.jpg" alt="">
+        <div class="card-body">
+          <h5>Sự kiện Sinh nhật</h5>
+          <p class="text-muted">Nhiệm vụ, phần thưởng và event in-game.</p>
+          <button class="btn btn-sm btn-outline-light" onclick="openArticle('event')">Đọc tiếp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="capnhat" class="mt-5">
+    <h4 class="section-title">Cập nhật trò chơi</h4>
+    <p class="text-muted">Tổng hợp tất cả bản vá và ghi chú patch.</p>
+  </section>
+
+  <section id="esports" class="mt-4">
+    <h4 class="section-title">Esports</h4>
+    <p class="text-muted">Cập nhật kết quả và lịch thi đấu.</p>
+  </section>
+
+  <section id="su-kien" class="mt-4">
+    <h4 class="section-title">Sự kiện</h4>
+    <p class="text-muted">Sự kiện in-game, vật phẩm và phần thưởng.</p>
+  </section>
+
+  <section id="congdong" class="mt-4 mb-5">
+    <h4 class="section-title">Cộng đồng</h4>
+    <p class="text-muted">Hoạt động của cộng đồng và nội dung sáng tạo.</p>
+  </section>
+</main>
+
+<div class="modal fade" id="articleModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content card-dark">
+      <div class="modal-header">
+        <h5 class="modal-title" id="articleTitle">Tiêu đề</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="articleBody">
+        Nội dung...
+      </div>
+      <div class="modal-footer">
+        <small class="text-muted">LMHT FanSite • Giả lập nội dung</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer mt-4">
+  <div class="container">© 2025 LMHT FanSite</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+  const articles = {
+    patch: {
+      title: 'Chi tiết bản cập nhật 14.1',
+      body: `<p>Bản 14.1 mang đến thay đổi lớn cho hệ thống trang bị và một số tướng chủ chốt. Nội dung chính:</p>
+             <ul>
+               <li>Buff cho tướng đi rừng: tăng lượng sát thương cơ bản</li>
+               <li>Nerf trang bị X: giảm sát thương chí mạng</li>
+               <li>Điều chỉnh tốc độ hồi chiêu cho một số phép bổ trợ</li>
+             </ul>
+             <p>Tham khảo patch notes chính thức để biết thông tin chi tiết.</p>`
+    },
+    msi: {
+      title: 'MSI 2025 - Lịch thi đấu và đội tuyển',
+      body: `<p>MSI 2025 quy tụ các đội tuyển mạnh từ nhiều khu vực. Lịch thi đấu dự kiến sẽ được cập nhật liên tục tại trang chủ của ban tổ chức.</p>`
+    },
+    event: {
+      title: 'Sự kiện Sinh nhật 15 Năm',
+      body: `<p>Chúng ta sẽ có sự kiện sinh nhật với nhiều phần quà: nhiệm vụ hàng ngày, biểu tượng, và gói ưu đãi trong cửa hàng.</p>`
+    }
+  };
+
+  function openArticle(id){
+    const data = articles[id];
+    if(!data) return;
+    document.getElementById('articleTitle').innerText = data.title;
+    document.getElementById('articleBody').innerHTML = data.body;
+    const modal = new bootstrap.Modal(document.getElementById('articleModal'));
+    modal.show();
+  }
+</script>
+</body>
+</html>
